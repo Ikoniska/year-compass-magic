@@ -48,7 +48,7 @@ function PlanBar({ onShare }: { onShare: () => void }) {
     <div className="flex flex-wrap items-center gap-1.5">
       <select aria-label="Välj plan" value={wsId} onChange={(e) => switchWorkspace(e.target.value)}
         className="min-w-0 max-w-[9rem] flex-1 rounded-lg border bg-card px-2 py-1.5 text-xs">
-        {workspaces.map((w) => <option key={w.id} value={w.id}>{w.owner_email === me ? w.name : `${w.name} (${w.owner_email})`}</option>)}
+        {workspaces.map((w) => <option key={w.id} value={w.id}>{w.owner_email === me ? w.name : `${w.name} (${w.owner_name || "delad"})`}</option>)}
       </select>
       <button aria-label="Ny plan" title="Ny plan" onClick={onNew} className={btn}><Plus size={14} /></button>
       {isOwner && <button aria-label="Byt namn" title="Byt namn" onClick={onRename} className={btn}><Pencil size={14} /></button>}

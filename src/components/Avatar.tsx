@@ -3,7 +3,7 @@ import type { Person } from "@/lib/planner";
 export function Avatar({ person, size = 22 }: { person?: Person | undefined; size?: number }) {
   if (!person) return null;
   return (
-    <span title={person.label} style={{ width: size, height: size, fontSize: size * 0.42 }}
+    <span title={person.title ? `${person.label} – ${person.title}` : person.label} style={{ width: size, height: size, fontSize: size * 0.42 }}
       className={`inline-grid shrink-0 place-items-center rounded-full font-semibold ${person.color}`}>
       {person.initials}
     </span>

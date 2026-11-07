@@ -92,6 +92,13 @@
       "when": 1794068270829,
       "tag": "0012_admin_role_member_visibility",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1794068924097,
+      "tag": "0013_team_titles_private_emails",
+      "breakpoints": true
     }
   ]
 }

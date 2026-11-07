@@ -476,6 +476,7 @@ export type Database = {
           id: string
           name: string
           role: string
+          title: string
           workspace_id: string
         }
         Insert: {
@@ -484,6 +485,7 @@ export type Database = {
           id?: string
           name?: string
           role?: string
+          title?: string
           workspace_id: string
         }
         Update: {
@@ -492,6 +494,7 @@ export type Database = {
           id?: string
           name?: string
           role?: string
+          title?: string
           workspace_id?: string
         }
         Relationships: [
@@ -535,6 +538,7 @@ export type Database = {
           owner_email: string
           owner_id: string
           owner_name: string
+          owner_title: string
           share_enabled: boolean
           share_has_password: boolean
           share_token: string | null
@@ -546,6 +550,7 @@ export type Database = {
           owner_email?: string
           owner_id: string
           owner_name?: string
+          owner_title?: string
           share_enabled?: boolean
           share_has_password?: boolean
           share_token?: string | null
@@ -557,6 +562,7 @@ export type Database = {
           owner_email?: string
           owner_id?: string
           owner_name?: string
+          owner_title?: string
           share_enabled?: boolean
           share_has_password?: boolean
           share_token?: string | null
@@ -608,6 +614,16 @@ export type Database = {
       get_shared_plan_v2: {
         Args: { _pw: string; _token: string }
         Returns: Json
+      }
+      get_team: {
+        Args: { _ws: string }
+        Returns: {
+          email: string
+          key: string
+          name: string
+          role: string
+          title: string
+        }[]
       }
       has_role: {
         Args: {
