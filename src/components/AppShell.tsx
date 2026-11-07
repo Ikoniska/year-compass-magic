@@ -21,8 +21,9 @@ const SECTIONS = [
     { to: "/rapport", label: "Exportera", icon: Printer },
   ] },
 ] as const;
-const NAV = SECTIONS.flatMap((s) => s.items);
-const MOBILE = ["/oversikt", "/anteckningar", "/mal", "/whiteboard", "/tidslinje"];
+type NavItem = { to: "/anteckningar" | "/mal" | "/whiteboard" | "/oversikt" | "/tidslinje" | "/reflektion" | "/arsbokslut" | "/rapport"; label: string; icon: typeof LayoutGrid };
+const NAV: NavItem[] = SECTIONS.flatMap((s) => [...s.items] as NavItem[]);
+const MOBILE: string[] = ["/oversikt", "/anteckningar", "/mal", "/whiteboard", "/tidslinje"];
 
 function ThemeToggle() {
   const [dark, setDark] = useState(false);
