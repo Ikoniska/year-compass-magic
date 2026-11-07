@@ -38,6 +38,7 @@ function Project() {
   const [st, setSt] = useState({ health: "green" as Health, progress: "", blockers: "", updated_at: "" });
   const [title, setTitle] = useState("");
   const [drag, setDrag] = useState("");
+  const [who, setWho] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const pick = (e: string) => people.find((p) => p.email === e);
 
@@ -108,6 +109,18 @@ function Project() {
         {st.updated_at && <p className="mt-2 text-xs text-muted-foreground">Uppdaterad {new Date(st.updated_at).toLocaleString("sv-SE")}</p>}
       </section>
 
+      {people.length > 1 && (
+        <div className="mb-4 flex flex-wrap items-center gap-2">
+          <span className="text-xs font-medium text-muted-foreground">Teamet</span>
+          {people.map((p) => (
+            <button key={p.email} onClick={() => setWho(who === p.email ? "" : p.email)} title={p.title ? `${p.label} – ${p.title}` : p.label}
+              className={`inline-flex items-center gap-1.5 rounded-full border py-0.5 pl-0.5 pr-2.5 text-xs transition ${who === p.email ? "border-primary bg-primary/10" : "bg-card hover:bg-muted"}`}>
+              <Avatar person={p} size={22} /><span>{p.label}</span>{p.title && <span className="text-muted-foreground">· {p.title}</span>}
+            </button>
+          ))}
+          {who && <button onClick={() => setWho("")} className="text-xs text-primary hover:underline">Visa alla</button>}
+        </div>
+      )}
       {canEdit && (
         <div className="mb-4 flex gap-2">
           <input className={field} placeholder="Ny uppgift…" value={title} onChange={(e) => setTitle(e.target.value)} onKeyDown={(e) => e.key === "Enter" && add()} />
@@ -120,7 +133,7 @@ function Project() {
             onDragOver={(e) => e.preventDefault()} onDrop={() => { if (drag) upd(drag, { col: col.id }); setDrag(""); }}>
             <h3 className="mb-3 flex items-center justify-between px-1 text-sm font-semibold">{col.label}<span className="text-xs text-muted-foreground">{tasks.filter((t) => t.col === col.id).length}</span></h3>
             <ul className="space-y-2">
-              {tasks.filter((t) => t.col === col.id).map((t) => (
+              {tasks.filter((t) => t.col === col.id && (!who || t.assignee === who)).map((t) => (
                 <li key={t.id} draggable={canEdit} onDragStart={() => setDrag(t.id)} className="group rounded-xl border bg-card p-3 shadow-sm">
                   <div className="flex items-start gap-2">
                     <span className={`flex-1 text-sm ${t.col === "done" ? "text-muted-foreground line-through" : ""}`}>{t.title}</span>
