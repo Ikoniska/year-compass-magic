@@ -39,7 +39,8 @@ const uid = () => crypto.randomUUID();
 export type Role = "owner" | "editor" | "viewer";
 export interface Workspace { id: string; name: string; owner_id: string; owner_email: string; share_token: string | null; share_enabled: boolean; share_has_password?: boolean; owner_name?: string }
 export interface Member { id: string; email: string; name: string; role: "viewer" | "editor" }
-export interface Person { email: string; label: string; initials: string; color: string }
+/** `email` is the person's team key (owner id / member id), never an address. `mail` is only filled for owner/admin. */
+export interface Person { email: string; label: string; initials: string; color: string; title: string; role: string; mail: string }
 const PALETTE = ["var(--cat-arbete)", "var(--cat-halsa)", "var(--cat-ekonomi)", "var(--cat-utveckling)", "var(--cat-relationer)", "var(--primary)"];
 export const initials = (s: string) => (s.split(/[\s@._-]+/).filter(Boolean).slice(0, 2).map((x) => x[0]!.toUpperCase()).join("") || "?");
 
@@ -70,6 +71,7 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
   const [me, setMe] = useState("");
   const [uidSelf, setUid] = useState("");
   const [myName, setMyName] = useState("");
+  const [team, setTeam] = useState<{ key: string; name: string; email: string; role: string; title: string }[]>([]);
 
   useEffect(() => {
     (async () => {
@@ -94,6 +96,7 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
     if (!wsId) return;
     supabase.from("workspace_members").select("id,email,name,role").eq("workspace_id", wsId).order("created_at")
       .then(({ data }) => setMembers((data ?? []) as Member[]));
+    supabase.rpc("get_team", { _ws: wsId }).then(({ data }) => setTeam(data ?? []));
   };
 
   useEffect(() => {
@@ -121,10 +124,10 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
   const myMember = members.find((m) => m.email.toLowerCase() === me.toLowerCase());
   const role: Role = workspace?.owner_id === uidSelf ? "owner" : myMember?.role ?? "viewer";
   const canEdit = role !== "viewer";
-  const people: Person[] = [
-    ...(workspace ? [{ email: workspace.owner_email, label: workspace.owner_name || workspace.owner_email }] : []),
-    ...members.map((m) => ({ email: m.email, label: m.name || m.email })),
-  ].map((p, i) => ({ ...p, initials: initials(p.label), color: PALETTE[i % PALETTE.length]! }));
+  const people: Person[] = team.map((t, i) => {
+    const label = t.name || (t.email && role === "owner" ? t.email : "Inbjuden medlem");
+    return { email: t.key, label, title: t.title, role: t.role, mail: t.email, initials: t.name ? initials(t.name) : "?", color: PALETTE[i % PALETTE.length]! };
+  });
   const setDisplayName = async (n: string) => {
     const { error } = await supabase.rpc("set_display_name", { _name: n });
     fail(error);
