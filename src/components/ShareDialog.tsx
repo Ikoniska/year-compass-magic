@@ -41,7 +41,7 @@ export function ShareDialog({ onClose }: { onClose: () => void }) {
       {!owner ? (
         <div className="space-y-4">
           <p className="text-sm text-muted-foreground">Du är {role === "editor" ? "medredaktör" : "tittare"} i den här planen. Bara ägaren kan ändra delning.</p>
-          <h3 className="text-sm font-semibold">Personer i planen ({members.length + 1})</h3>
+          <h3 className="text-sm font-semibold">Du och ägaren</h3>
           <ul className="divide-y rounded-lg border">
             <li className="flex items-center gap-2 px-3 py-2 text-sm"><Who name={workspace.owner_name} email={workspace.owner_email} /><span className="text-xs text-muted-foreground">Ägare</span></li>
             {members.map((m) => (
