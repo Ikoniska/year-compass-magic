@@ -17,6 +17,7 @@ import { Route as AuthenticatedAnteckningarRouteImport } from './routes/_authent
 import { Route as AuthenticatedArsbokslutRouteImport } from './routes/_authenticated/arsbokslut'
 import { Route as AuthenticatedMalRouteImport } from './routes/_authenticated/mal'
 import { Route as AuthenticatedOversiktRouteImport } from './routes/_authenticated/oversikt'
+import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
 import { Route as AuthenticatedRapportRouteImport } from './routes/_authenticated/rapport'
 import { Route as AuthenticatedReflektionRouteImport } from './routes/_authenticated/reflektion'
 import { Route as AuthenticatedTidslinjeRouteImport } from './routes/_authenticated/tidslinje'
@@ -64,6 +65,11 @@ const AuthenticatedOversiktRoute = AuthenticatedOversiktRouteImport.update({
   path: '/oversikt',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedProfilRoute = AuthenticatedProfilRouteImport.update({
+  id: '/profil',
+  path: '/profil',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedRapportRoute = AuthenticatedRapportRouteImport.update({
   id: '/rapport',
   path: '/rapport',
@@ -104,6 +110,7 @@ export interface FileRoutesByFullPath {
   '/arsbokslut': typeof AuthenticatedArsbokslutRoute
   '/mal': typeof AuthenticatedMalRoute
   '/oversikt': typeof AuthenticatedOversiktRoute
+  '/profil': typeof AuthenticatedProfilRoute
   '/rapport': typeof AuthenticatedRapportRoute
   '/reflektion': typeof AuthenticatedReflektionRoute
   '/tidslinje': typeof AuthenticatedTidslinjeRoute
@@ -119,6 +126,7 @@ export interface FileRoutesByTo {
   '/arsbokslut': typeof AuthenticatedArsbokslutRoute
   '/mal': typeof AuthenticatedMalRoute
   '/oversikt': typeof AuthenticatedOversiktRoute
+  '/profil': typeof AuthenticatedProfilRoute
   '/rapport': typeof AuthenticatedRapportRoute
   '/reflektion': typeof AuthenticatedReflektionRoute
   '/tidslinje': typeof AuthenticatedTidslinjeRoute
@@ -136,6 +144,7 @@ export interface FileRoutesById {
   '/_authenticated/arsbokslut': typeof AuthenticatedArsbokslutRoute
   '/_authenticated/mal': typeof AuthenticatedMalRoute
   '/_authenticated/oversikt': typeof AuthenticatedOversiktRoute
+  '/_authenticated/profil': typeof AuthenticatedProfilRoute
   '/_authenticated/rapport': typeof AuthenticatedRapportRoute
   '/_authenticated/reflektion': typeof AuthenticatedReflektionRoute
   '/_authenticated/tidslinje': typeof AuthenticatedTidslinjeRoute
@@ -153,6 +162,7 @@ export interface FileRouteTypes {
     | '/arsbokslut'
     | '/mal'
     | '/oversikt'
+    | '/profil'
     | '/rapport'
     | '/reflektion'
     | '/tidslinje'
@@ -168,6 +178,7 @@ export interface FileRouteTypes {
     | '/arsbokslut'
     | '/mal'
     | '/oversikt'
+    | '/profil'
     | '/rapport'
     | '/reflektion'
     | '/tidslinje'
@@ -184,6 +195,7 @@ export interface FileRouteTypes {
     | '/_authenticated/arsbokslut'
     | '/_authenticated/mal'
     | '/_authenticated/oversikt'
+    | '/_authenticated/profil'
     | '/_authenticated/rapport'
     | '/_authenticated/reflektion'
     | '/_authenticated/tidslinje'
@@ -258,6 +270,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOversiktRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/profil': {
+      id: '/_authenticated/profil'
+      path: '/profil'
+      fullPath: '/profil'
+      preLoaderRoute: typeof AuthenticatedProfilRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/rapport': {
       id: '/_authenticated/rapport'
       path: '/rapport'
@@ -308,6 +327,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedArsbokslutRoute: typeof AuthenticatedArsbokslutRoute
   AuthenticatedMalRoute: typeof AuthenticatedMalRoute
   AuthenticatedOversiktRoute: typeof AuthenticatedOversiktRoute
+  AuthenticatedProfilRoute: typeof AuthenticatedProfilRoute
   AuthenticatedRapportRoute: typeof AuthenticatedRapportRoute
   AuthenticatedReflektionRoute: typeof AuthenticatedReflektionRoute
   AuthenticatedTidslinjeRoute: typeof AuthenticatedTidslinjeRoute
@@ -320,6 +340,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedArsbokslutRoute: AuthenticatedArsbokslutRoute,
   AuthenticatedMalRoute: AuthenticatedMalRoute,
   AuthenticatedOversiktRoute: AuthenticatedOversiktRoute,
+  AuthenticatedProfilRoute: AuthenticatedProfilRoute,
   AuthenticatedRapportRoute: AuthenticatedRapportRoute,
   AuthenticatedReflektionRoute: AuthenticatedReflektionRoute,
   AuthenticatedTidslinjeRoute: AuthenticatedTidslinjeRoute,

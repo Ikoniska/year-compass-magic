@@ -1,9 +1,10 @@
 import { Link, useNavigate, useRouteContext } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState, type ReactNode } from "react";
-import { NotebookText, FolderKanban, UserRound, LayoutGrid, Target, GanttChart, NotebookPen, StickyNote, Printer, Award, Moon, Sun, LogOut, Share2 } from "lucide-react";
+import { NotebookText, FolderKanban, LayoutGrid, Target, GanttChart, NotebookPen, StickyNote, Printer, Award, Moon, Sun, LogOut, Share2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { usePlanner } from "@/lib/planner";
+import { usePlanner, initials } from "@/lib/planner";
+import { ProfileAvatar } from "@/components/ProfileAvatar";
 import { ShareDialog } from "@/components/ShareDialog";
 import { PlanSwitcher } from "@/components/PlanSwitcher";
 const logo = { url: "/ikoniska-logo.webp" };
@@ -50,17 +51,16 @@ function PlanBar({ onShare }: { onShare: () => void }) {
 }
 
 function NameButton({ email, compact }: { email: string; compact?: boolean }) {
-  const { myName, setDisplayName } = usePlanner();
-  const edit = async () => {
-    const n = prompt("Ditt namn (visas för andra i dina planer):", myName)?.trim();
-    if (n !== undefined && n !== null) await setDisplayName(n);
-  };
-  if (compact) return <button aria-label="Ändra namn" onClick={edit} className="rounded-lg border bg-card p-2 text-muted-foreground hover:text-foreground"><UserRound size={16} /></button>;
+  const { myName } = usePlanner();
+  const { user } = useRouteContext({ from: "/_authenticated" });
+  const av = (user?.user_metadata as Record<string, string> | undefined)?.["avatar"];
+  const ini = initials(myName || email || "?");
+  if (compact) return <Link to="/profil" aria-label="Min profil" className="rounded-full focus-visible:outline-2 focus-visible:outline-ring"><ProfileAvatar id={av} initials={ini} size={34} /></Link>;
   return (
-    <button onClick={edit} title="Ändra namn" className="flex w-full items-center gap-1.5 truncate text-left hover:text-foreground">
-      <UserRound size={14} className="shrink-0" />
-      <span className="truncate"><span className="block truncate font-medium text-foreground">{myName || "Ange ditt namn"}</span><span className="block truncate">{email}</span></span>
-    </button>
+    <Link to="/profil" title="Min profil" className="flex w-full min-w-0 items-center gap-2 text-left hover:text-foreground">
+      <ProfileAvatar id={av} initials={ini} size={28} />
+      <span className="min-w-0"><span className="block truncate font-medium text-foreground">{myName || "Ange ditt namn"}</span><span className="block truncate">{email}</span></span>
+    </Link>
   );
 }
 
