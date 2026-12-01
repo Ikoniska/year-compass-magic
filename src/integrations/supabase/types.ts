@@ -25,6 +25,7 @@ export type Database = {
           user_id: string
           workspace_id: string | null
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -56,6 +57,7 @@ export type Database = {
           id: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           author_name?: string
           body: string
@@ -91,13 +93,14 @@ export type Database = {
           habit: string
           habit_target: number
           id: string
-          milestones: Json
+          milestones: NonNullable<Json>
           start_month: number
           status: string
           title: string
           user_id: string
           workspace_id: string | null
         }
+        ComputedFields: never
         Insert: {
           assignee?: string
           category: string
@@ -106,7 +109,7 @@ export type Database = {
           habit?: string
           habit_target?: number
           id?: string
-          milestones?: Json
+          milestones?: NonNullable<Json>
           start_month?: number
           status?: string
           title: string
@@ -121,7 +124,7 @@ export type Database = {
           habit?: string
           habit_target?: number
           id?: string
-          milestones?: Json
+          milestones?: NonNullable<Json>
           start_month?: number
           status?: string
           title?: string
@@ -136,6 +139,7 @@ export type Database = {
           goal_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           day: string
           goal_id: string
@@ -157,6 +161,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body?: string
           created_at?: string
@@ -181,6 +186,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           display_name?: string
           id: string
@@ -202,6 +208,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           blockers?: string
           goal_id: string
@@ -240,6 +247,7 @@ export type Database = {
           title: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           assignee?: string
           col?: string
@@ -281,6 +289,7 @@ export type Database = {
           quarter: number
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           author_name?: string
           body: string
@@ -314,6 +323,7 @@ export type Database = {
           user_id: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           level?: string
           quarter: number
@@ -330,19 +340,20 @@ export type Database = {
       }
       reflections: {
         Row: {
-          answers: Json
+          answers: NonNullable<Json>
           period_key: string
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          answers?: Json
+          answers?: NonNullable<Json>
           period_key: string
           updated_at?: string
           user_id?: string
         }
         Update: {
-          answers?: Json
+          answers?: NonNullable<Json>
           period_key?: string
           updated_at?: string
           user_id?: string
@@ -355,6 +366,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -369,19 +381,20 @@ export type Database = {
       }
       weekly_focus: {
         Row: {
-          items: Json
+          items: NonNullable<Json>
           updated_at: string
           user_id: string
           week_key: string
         }
+        ComputedFields: never
         Insert: {
-          items?: Json
+          items?: NonNullable<Json>
           updated_at?: string
           user_id?: string
           week_key: string
         }
         Update: {
-          items?: Json
+          items?: NonNullable<Json>
           updated_at?: string
           user_id?: string
           week_key?: string
@@ -396,7 +409,7 @@ export type Database = {
           height: number
           id: string
           is_checklist: boolean
-          items: Json
+          items: NonNullable<Json>
           pos_x: number
           pos_y: number
           rotation: number
@@ -405,6 +418,7 @@ export type Database = {
           width: number
           workspace_id: string | null
         }
+        ComputedFields: never
         Insert: {
           color?: string
           content?: string
@@ -412,7 +426,7 @@ export type Database = {
           height?: number
           id?: string
           is_checklist?: boolean
-          items?: Json
+          items?: NonNullable<Json>
           pos_x?: number
           pos_y?: number
           rotation?: number
@@ -428,7 +442,7 @@ export type Database = {
           height?: number
           id?: string
           is_checklist?: boolean
-          items?: Json
+          items?: NonNullable<Json>
           pos_x?: number
           pos_y?: number
           rotation?: number
@@ -444,16 +458,17 @@ export type Database = {
           color: string
           created_at: string
           id: string
-          points: Json
+          points: NonNullable<Json>
           size: number
           user_id: string
           workspace_id: string | null
         }
+        ComputedFields: never
         Insert: {
           color?: string
           created_at?: string
           id?: string
-          points?: Json
+          points?: NonNullable<Json>
           size?: number
           user_id?: string
           workspace_id?: string | null
@@ -462,7 +477,7 @@ export type Database = {
           color?: string
           created_at?: string
           id?: string
-          points?: Json
+          points?: NonNullable<Json>
           size?: number
           user_id?: string
           workspace_id?: string | null
@@ -479,6 +494,7 @@ export type Database = {
           title: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -512,6 +528,7 @@ export type Database = {
           pw_hash: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           pw_hash: string
           workspace_id: string
@@ -543,6 +560,7 @@ export type Database = {
           share_has_password: boolean
           share_token: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -571,19 +589,20 @@ export type Database = {
       }
       year_reviews: {
         Row: {
-          content: Json
+          content: NonNullable<Json>
           created_at: string
           user_id: string
           year: number
         }
+        ComputedFields: never
         Insert: {
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           user_id?: string
           year: number
         }
         Update: {
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           user_id?: string
           year?: number
