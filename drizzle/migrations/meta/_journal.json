@@ -99,6 +99,13 @@
       "when": 1794068924097,
       "tag": "0013_team_titles_private_emails",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1796222055447,
+      "tag": "0014_shared_avatar",
+      "breakpoints": true
     }
   ]
 }

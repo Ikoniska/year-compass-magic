@@ -182,17 +182,20 @@ export type Database = {
       }
       profiles: {
         Row: {
+          avatar: string
           display_name: string
           id: string
           updated_at: string
         }
         ComputedFields: never
         Insert: {
+          avatar?: string
           display_name?: string
           id: string
           updated_at?: string
         }
         Update: {
+          avatar?: string
           display_name?: string
           id?: string
           updated_at?: string
@@ -637,6 +640,7 @@ export type Database = {
       get_team: {
         Args: { _ws: string }
         Returns: {
+          avatar: string
           email: string
           key: string
           name: string
@@ -652,6 +656,7 @@ export type Database = {
         Returns: boolean
       }
       personal_workspace: { Args: { _uid: string }; Returns: string }
+      set_avatar: { Args: { _avatar: string }; Returns: undefined }
       set_display_name: { Args: { _name: string }; Returns: undefined }
       set_share_password: {
         Args: { _pw: string; _ws: string }

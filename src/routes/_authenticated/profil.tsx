@@ -16,7 +16,7 @@ const input = "w-full rounded-lg border bg-background px-3 py-2 text-sm outline-
 
 function Profile() {
   const { user } = useRouteContext({ from: "/_authenticated" });
-  const { myName, setDisplayName } = usePlanner();
+  const { myName, setDisplayName, reloadMembers } = usePlanner();
   const meta = (user?.user_metadata ?? {}) as Record<string, string>;
   const [first, setFirst] = useState(""); const [last, setLast] = useState("");
   const [avatar, setAvatar] = useState(meta["avatar"] ?? "");
@@ -37,8 +37,8 @@ function Profile() {
   };
   const pickAvatar = async (id: string) => {
     setAvatar(id);
-    const { error } = await supabase.auth.updateUser({ data: { avatar: id } });
-    if (error) toast.error("Kunde inte spara avataren"); else toast.success("Avataren sparades");
+    const [{ error }] = await Promise.all([supabase.rpc("set_avatar", { _avatar: id }), supabase.auth.updateUser({ data: { avatar: id } })]);
+    if (error) toast.error("Kunde inte spara avataren"); else { reloadMembers(); toast.success("Avataren sparades"); }
   };
   const savePw = async (e: React.FormEvent) => {
     e.preventDefault();

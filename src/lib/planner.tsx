@@ -71,7 +71,7 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
   const [me, setMe] = useState("");
   const [uidSelf, setUid] = useState("");
   const [myName, setMyName] = useState("");
-  const [team, setTeam] = useState<{ key: string; name: string; email: string; role: string; title: string }[]>([]);
+  const [team, setTeam] = useState<{ key: string; name: string; email: string; role: string; title: string; avatar: string }[]>([]);
 
   useEffect(() => {
     (async () => {
@@ -126,7 +126,7 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
   const canEdit = role !== "viewer";
   const people: Person[] = team.map((t, i) => {
     const label = t.name || t.email || "Inbjuden medlem";
-    return { email: t.key, label, title: t.title, role: t.role, mail: t.email, initials: t.name ? initials(t.name) : "?", color: PALETTE[i % PALETTE.length]! };
+    return { email: t.key, label, title: t.title, role: t.role, mail: t.email, initials: t.name ? initials(t.name) : "?", avatar: t.avatar ?? "", color: PALETTE[i % PALETTE.length]! };
   });
   const setDisplayName = async (n: string) => {
     const { error } = await supabase.rpc("set_display_name", { _name: n });

@@ -1,7 +1,11 @@
 import type { Person } from "@/lib/planner";
+import { AVATARS, ProfileAvatar } from "@/components/ProfileAvatar";
 
 export function Avatar({ person, size = 22 }: { person?: Person | undefined; size?: number }) {
   if (!person) return null;
+  if (person.avatar && AVATARS.some((a) => a.id === person.avatar)) return (
+    <span title={person.title ? `${person.label} – ${person.title}` : person.label} className="inline-flex shrink-0"><ProfileAvatar id={person.avatar} initials={person.initials} size={size} /></span>
+  );
   return (
     <span title={person.title ? `${person.label} – ${person.title}` : person.label} style={{ width: size, height: size, fontSize: size * 0.42 }}
       className={`inline-grid shrink-0 place-items-center rounded-full font-semibold ${person.color}`}>
