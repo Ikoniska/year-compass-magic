@@ -40,7 +40,7 @@ export type Role = "owner" | "editor" | "viewer";
 export interface Workspace { id: string; name: string; owner_id: string; owner_email: string; share_token: string | null; share_enabled: boolean; share_has_password?: boolean; owner_name?: string; owner_title?: string }
 export interface Member { id: string; email: string; name: string; role: "viewer" | "editor"; title?: string }
 /** `email` is the person's team key (owner id / member id), never an address. `mail` is only filled for owner/admin. */
-export interface Person { email: string; label: string; initials: string; color: string; title: string; role: string; mail: string }
+export interface Person { email: string; label: string; initials: string; color: string; title: string; role: string; mail: string; avatar?: string }
 const PALETTE = ["var(--cat-arbete)", "var(--cat-halsa)", "var(--cat-ekonomi)", "var(--cat-utveckling)", "var(--cat-relationer)", "var(--primary)"];
 export const initials = (s: string) => (s.split(/[\s@._-]+/).filter(Boolean).slice(0, 2).map((x) => x[0]!.toUpperCase()).join("") || "?");
 
