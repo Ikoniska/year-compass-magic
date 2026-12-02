@@ -7,7 +7,7 @@ export const AVATARS = [
 ] as const;
 export type AvatarId = (typeof AVATARS)[number]["id"];
 
-export function ProfileAvatar({ id, initials, size = 40 }: { id?: string; initials: string; size?: number }) {
+export function ProfileAvatar({ id, initials, size = 40 }: { id?: string | undefined; initials: string; size?: number }) {
   const a = AVATARS.find((x) => x.id === id);
   if (!a) return (
     <span aria-hidden style={{ width: size, height: size, fontSize: size * 0.38 }} className="inline-flex shrink-0 items-center justify-center rounded-full bg-primary/15 font-semibold text-primary">{initials}</span>
