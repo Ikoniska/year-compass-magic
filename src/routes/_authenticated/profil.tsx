@@ -4,6 +4,7 @@ import { BadgeCheck, Users } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { usePlanner, initials } from "@/lib/planner";
+import { START_VIEWS } from "@/lib/start-view";
 import { AVATARS, ProfileAvatar } from "@/components/ProfileAvatar";
 
 export const Route = createFileRoute("/_authenticated/profil")({
@@ -23,6 +24,7 @@ function Profile() {
   const { user } = useRouteContext({ from: "/_authenticated" });
   const { myName, setDisplayName, reloadMembers, workspaces, switchWorkspace } = usePlanner();
   const [title, setTitle] = useState(""); const [showMore, setShowMore] = useState(false);
+  const [startView, setStartView] = useState("/oversikt");
   const [tasks, setTasks] = useState<MyTask[] | null>(null);
   const meta = (user?.user_metadata ?? {}) as Record<string, string>;
   const [first, setFirst] = useState(""); const [last, setLast] = useState("");
@@ -39,7 +41,7 @@ function Profile() {
 
   useEffect(() => {
     if (!user) return;
-    supabase.from("profiles").select("personal_title").eq("id", user.id).maybeSingle().then(({ data }) => setTitle(data?.personal_title ?? ""));
+    supabase.from("profiles").select("personal_title,default_view").eq("id", user.id).maybeSingle().then(({ data }) => { setTitle(data?.personal_title ?? ""); setStartView(data?.default_view ?? "/oversikt"); });
   }, [user]);
 
   useEffect(() => {
@@ -69,6 +71,12 @@ function Profile() {
     if (!user) return;
     const { error } = await supabase.from("profiles").upsert({ id: user.id, personal_title: v.trim(), updated_at: new Date().toISOString() });
     if (error) toast.error("Kunde inte spara titeln"); else toast.success("Titeln sparades");
+  };
+  const saveStart = async (v: string) => {
+    setStartView(v);
+    if (!user) return;
+    const { error } = await supabase.from("profiles").upsert({ id: user.id, default_view: v, updated_at: new Date().toISOString() });
+    if (error) toast.error("Kunde inte spara startsidan"); else toast.success("Startsidan sparades");
   };
   const own = workspaces.filter((w) => w.owner_id === user?.id);
   const shared = workspaces.filter((w) => w.owner_id !== user?.id);
@@ -179,6 +187,15 @@ function Profile() {
                 </li>
               ))}
             </ul>}
+      </section>
+
+      <section className={card} aria-labelledby="start-h">
+        <div><h2 id="start-h" className="font-semibold">Startsida</h2>
+          <p className="text-sm text-muted-foreground">Sidan du hamnar på när du loggar in.</p></div>
+        <label className="sr-only" htmlFor="start-view">Startsida</label>
+        <select id="start-view" value={startView} onChange={(e) => saveStart(e.target.value)} className={input + " sm:max-w-xs"}>
+          {START_VIEWS.map((v) => <option key={v.to} value={v.to}>{v.label}</option>)}
+        </select>
       </section>
 
       <section className={card} aria-labelledby="sec-h">

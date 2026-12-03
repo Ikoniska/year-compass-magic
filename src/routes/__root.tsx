@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { supabase } from "@/integrations/supabase/client";
+import { getStartView } from "@/lib/start-view";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
@@ -129,7 +130,7 @@ function RootComponent() {
       clearTimeout(pending);
       pending = setTimeout(() => {
         if (event === "SIGNED_IN" && router.state.location.pathname === "/auth") {
-          void router.navigate({ to: "/oversikt", replace: true });
+          void getStartView().then((to) => router.navigate({ to, replace: true }));
         } else {
           void router.invalidate();
         }

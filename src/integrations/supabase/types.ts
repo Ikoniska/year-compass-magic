@@ -183,6 +183,7 @@ export type Database = {
       profiles: {
         Row: {
           avatar: string
+          default_view: string
           display_name: string
           id: string
           personal_title: string
@@ -191,6 +192,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           avatar?: string
+          default_view?: string
           display_name?: string
           id: string
           personal_title?: string
@@ -198,6 +200,7 @@ export type Database = {
         }
         Update: {
           avatar?: string
+          default_view?: string
           display_name?: string
           id?: string
           personal_title?: string

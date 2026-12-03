@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { getStartView } from "@/lib/start-view";
 import { lovable } from "@/integrations/lovable/index";
 const logo = { url: "/ikoniska-logo.webp" };
 
@@ -31,7 +32,7 @@ function AuthPage() {
   useEffect(() => {
     let active = true;
     supabase.auth.getSession().then(({ data, error }) => {
-      if (active && !error && data.session) navigate({ to: "/oversikt", replace: true });
+      if (active && !error && data.session) void getStartView().then((to) => active && navigate({ to, replace: true }));
     }).catch(() => {
       // Stay on the sign-in form if the stored session cannot be read.
     });
