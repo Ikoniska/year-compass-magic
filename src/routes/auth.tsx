@@ -32,7 +32,7 @@ function AuthPage() {
   useEffect(() => {
     let active = true;
     supabase.auth.getSession().then(({ data, error }) => {
-      if (active && !error && data.session) void getStartView().then((to) => active && navigate({ to, replace: true }));
+      if (active && !error && data.session) void getStartView().then((to) => { if (active) void navigate({ to, replace: true }); });
     }).catch(() => {
       // Stay on the sign-in form if the stored session cannot be read.
     });
