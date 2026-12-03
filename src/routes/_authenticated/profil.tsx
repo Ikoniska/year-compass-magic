@@ -1,6 +1,6 @@
-import { createFileRoute, useRouteContext } from "@tanstack/react-router";
+import { createFileRoute, Link, useRouteContext } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { BadgeCheck } from "lucide-react";
+import { BadgeCheck, Users } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { usePlanner, initials } from "@/lib/planner";
@@ -11,12 +11,19 @@ export const Route = createFileRoute("/_authenticated/profil")({
   component: Profile,
 });
 
+const TOP_TITLES = ["Projektledare", "Delprojektledare", "Produktägare", "Teammedlem / Projektdeltagare", "Verksamhetsutvecklare"];
+const MORE_TITLES = ["Entreprenör / Grundare", "Designer", "Utvecklare / Tech Lead", "Marknadsförare", "Ekonom / Controller", "Koordinator", "Konsult"];
+const COL_LABEL: Record<string, string> = { todo: "Att göra", doing: "Pågår", done: "Klart" };
+type MyTask = { id: string; title: string; col: string; due: string | null; goal_id: string; workspace_id: string; kind: "task" | "goal" | "milestone"; goalTitle?: string | undefined };
+
 const card = "rounded-2xl border bg-card p-5 space-y-4";
 const input = "w-full rounded-lg border bg-background px-3 py-2 text-sm outline-hidden focus-visible:ring-2 focus-visible:ring-ring";
 
 function Profile() {
   const { user } = useRouteContext({ from: "/_authenticated" });
-  const { myName, setDisplayName, reloadMembers } = usePlanner();
+  const { myName, setDisplayName, reloadMembers, workspaces, switchWorkspace } = usePlanner();
+  const [title, setTitle] = useState(""); const [showMore, setShowMore] = useState(false);
+  const [tasks, setTasks] = useState<MyTask[] | null>(null);
   const meta = (user?.user_metadata ?? {}) as Record<string, string>;
   const [first, setFirst] = useState(""); const [last, setLast] = useState("");
   const [avatar, setAvatar] = useState(meta["avatar"] ?? "");
@@ -29,6 +36,45 @@ function Profile() {
     const [f = "", ...rest] = myName.split(" ");
     setFirst(f); setLast(rest.join(" "));
   }, [myName]);
+
+  useEffect(() => {
+    if (!user) return;
+    supabase.from("profiles").select("personal_title").eq("id", user.id).maybeSingle().then(({ data }) => setTitle(data?.personal_title ?? ""));
+  }, [user]);
+
+  useEffect(() => {
+    if (!user || !workspaces.length) return;
+    (async () => {
+      // Your team keys: your user id (as owner) + your member rows (RLS only returns your own).
+      const { data: mem } = await supabase.from("workspace_members").select("id").ilike("email", user.email ?? "");
+      const keys = [user.id, ...(mem ?? []).map((m) => m.id)];
+      const ws = workspaces.map((w) => w.id);
+      const [t, g] = await Promise.all([
+        supabase.from("project_tasks").select("id,title,col,due,goal_id,workspace_id").in("workspace_id", ws).in("assignee", keys).order("due", { nullsFirst: false }),
+        supabase.from("goals").select("id,title,status,workspace_id,assignee,milestones").in("workspace_id", ws),
+      ]);
+      const goalTitle = Object.fromEntries((g.data ?? []).map((x) => [x.id, x.title]));
+      const out: MyTask[] = (t.data ?? []).map((x) => ({ ...x, kind: "task", goalTitle: goalTitle[x.goal_id] }));
+      for (const x of g.data ?? []) {
+        if (keys.includes(x.assignee)) out.push({ id: x.id, title: x.title, col: x.status === "slutford" ? "done" : "", due: null, goal_id: x.id, workspace_id: x.workspace_id ?? "", kind: "goal" });
+        for (const m of (x.milestones as unknown as { id: string; title: string; done: boolean; assignee?: string }[]) ?? [])
+          if (m.assignee && keys.includes(m.assignee)) out.push({ id: m.id, title: m.title, col: m.done ? "done" : "", due: null, goal_id: x.id, workspace_id: x.workspace_id ?? "", kind: "milestone", goalTitle: x.title });
+      }
+      setTasks(out);
+    })();
+  }, [user, workspaces]);
+
+  const saveTitle = async (v: string) => {
+    setTitle(v);
+    if (!user) return;
+    const { error } = await supabase.from("profiles").upsert({ id: user.id, personal_title: v.trim(), updated_at: new Date().toISOString() });
+    if (error) toast.error("Kunde inte spara titeln"); else toast.success("Titeln sparades");
+  };
+  const own = workspaces.filter((w) => w.owner_id === user?.id);
+  const shared = workspaces.filter((w) => w.owner_id !== user?.id);
+  const wsName = (id: string) => workspaces.find((w) => w.id === id)?.name ?? "";
+  const open = tasks?.filter((t) => t.col !== "done") ?? [];
+  const chip = (on: boolean) => `rounded-full border px-3 py-1 text-sm focus-visible:outline-2 focus-visible:outline-ring ${on ? "border-primary bg-primary/10 text-primary" : "hover:bg-muted"}`;
 
   const saveName = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -82,6 +128,57 @@ function Profile() {
           <p className="flex min-w-0 items-center gap-2"><span className="truncate">{user?.email}</span>
             {verified && <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-cat-halsa/15 px-2 py-0.5 text-xs text-cat-halsa"><BadgeCheck size={12} /> Verifierad</span>}</p>
         </div>
+      </section>
+
+      <section className={card} aria-labelledby="title-h">
+        <div><h2 id="title-h" className="font-semibold">Arbetsroll</h2>
+          <p className="text-sm text-muted-foreground">Din personliga titel. Den syns bara här och ändrar inte titlar eller behörigheter i projekt.</p></div>
+        <div className="flex flex-wrap gap-2">
+          {[...TOP_TITLES, ...(showMore ? MORE_TITLES : [])].map((t) => (
+            <button key={t} type="button" aria-pressed={title === t} onClick={() => saveTitle(title === t ? "" : t)} className={chip(title === t)}>{t}</button>
+          ))}
+          <button type="button" onClick={() => setShowMore((v) => !v)} className="rounded-full px-3 py-1 text-sm text-primary hover:underline">{showMore ? "Visa färre" : "Visa fler"}</button>
+        </div>
+        <form onSubmit={(e) => { e.preventDefault(); saveTitle(title); }} className="flex gap-2">
+          <label className="sr-only" htmlFor="own-title">Egen titel</label>
+          <input id="own-title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Eller skriv en egen titel" className={input} maxLength={60} />
+          <button className="shrink-0 rounded-lg border px-4 py-2 text-sm font-medium">Spara</button>
+        </form>
+      </section>
+
+      <section className={card} aria-labelledby="ws-h">
+        <h2 id="ws-h" className="font-semibold">Mina projekt</h2>
+        {[{ label: "Egna", list: own }, { label: "Delade med mig", list: shared }].map((grp) => grp.list.length > 0 && (
+          <div key={grp.label}>
+            <p className="mb-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">{grp.label}</p>
+            <ul className="divide-y rounded-lg border">
+              {grp.list.map((w) => (
+                <li key={w.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-3 py-2 text-sm">
+                  <span className="flex min-w-0 items-center gap-2"><span className="truncate">{w.name}</span>{grp.list === shared && <Users size={14} className="shrink-0 text-muted-foreground" aria-label="Delad" />}</span>
+                  <span className="text-xs text-muted-foreground">{grp.list === own ? "Ägare" : w.owner_name ? `av ${w.owner_name}` : "Delad"}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+
+      <section className={card} aria-labelledby="tasks-h">
+        <h2 id="tasks-h" className="font-semibold">Mina tilldelade uppgifter</h2>
+        {tasks === null ? <p className="text-sm text-muted-foreground">Hämtar…</p>
+          : open.length === 0 ? <p className="text-sm text-muted-foreground">Du har inga öppna uppgifter just nu.</p>
+          : <ul className="divide-y rounded-lg border">
+              {open.map((t) => (
+                <li key={t.kind + t.id}>
+                  <Link to={t.kind === "goal" ? "/mal" : "/projekt/$goalId"} params={{ goalId: t.goal_id }} onClick={() => switchWorkspace(t.workspace_id)}
+                    className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-3 py-2 text-sm hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring">
+                    <span className="min-w-0"><span className="block truncate font-medium">{t.title || "Namnlös"}</span>
+                      <span className="block truncate text-xs text-muted-foreground">{wsName(t.workspace_id)}{t.goalTitle ? ` · ${t.goalTitle}` : ""}</span></span>
+                    <span className="shrink-0 text-xs text-muted-foreground">{t.kind === "task" ? COL_LABEL[t.col] ?? "" : t.kind === "goal" ? "Mål" : "Delmål"}{t.due ? ` · ${t.due}` : ""}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>}
       </section>
 
       <section className={card} aria-labelledby="sec-h">

@@ -185,6 +185,7 @@ export type Database = {
           avatar: string
           display_name: string
           id: string
+          personal_title: string
           updated_at: string
         }
         ComputedFields: never
@@ -192,12 +193,14 @@ export type Database = {
           avatar?: string
           display_name?: string
           id: string
+          personal_title?: string
           updated_at?: string
         }
         Update: {
           avatar?: string
           display_name?: string
           id?: string
+          personal_title?: string
           updated_at?: string
         }
         Relationships: []
