@@ -14,6 +14,46 @@ export type Database = {
   }
   public: {
     Tables: {
+      budget_items: {
+        Row: {
+          actual: number | null
+          amount: number
+          created_at: string
+          id: string
+          label: string
+          month: number | null
+          position: number
+          section: string
+          user_id: string
+          year: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          actual?: number | null
+          amount?: number
+          created_at?: string
+          id?: string
+          label?: string
+          month?: number | null
+          position?: number
+          section?: string
+          user_id?: string
+          year?: number | null
+        }
+        Update: {
+          actual?: number | null
+          amount?: number
+          created_at?: string
+          id?: string
+          label?: string
+          month?: number | null
+          position?: number
+          section?: string
+          user_id?: string
+          year?: number | null
+        }
+        Relationships: []
+      }
       events: {
         Row: {
           category: string

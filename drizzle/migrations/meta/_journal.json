@@ -120,6 +120,13 @@
       "when": 1796295978080,
       "tag": "0016_default_view",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796368604519,
+      "tag": "0017_private_budget",
+      "breakpoints": true
     }
   ]
 }

@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAnteckningarRouteImport } from './routes/_authenticated/anteckningar'
 import { Route as AuthenticatedArsbokslutRouteImport } from './routes/_authenticated/arsbokslut'
+import { Route as AuthenticatedBudgetRouteImport } from './routes/_authenticated/budget'
 import { Route as AuthenticatedMalRouteImport } from './routes/_authenticated/mal'
 import { Route as AuthenticatedOversiktRouteImport } from './routes/_authenticated/oversikt'
 import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
@@ -53,6 +54,11 @@ const AuthenticatedAnteckningarRoute =
 const AuthenticatedArsbokslutRoute = AuthenticatedArsbokslutRouteImport.update({
   id: '/arsbokslut',
   path: '/arsbokslut',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedBudgetRoute = AuthenticatedBudgetRouteImport.update({
+  id: '/budget',
+  path: '/budget',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedMalRoute = AuthenticatedMalRouteImport.update({
@@ -108,6 +114,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/anteckningar': typeof AuthenticatedAnteckningarRoute
   '/arsbokslut': typeof AuthenticatedArsbokslutRoute
+  '/budget': typeof AuthenticatedBudgetRoute
   '/mal': typeof AuthenticatedMalRoute
   '/oversikt': typeof AuthenticatedOversiktRoute
   '/profil': typeof AuthenticatedProfilRoute
@@ -124,6 +131,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/anteckningar': typeof AuthenticatedAnteckningarRoute
   '/arsbokslut': typeof AuthenticatedArsbokslutRoute
+  '/budget': typeof AuthenticatedBudgetRoute
   '/mal': typeof AuthenticatedMalRoute
   '/oversikt': typeof AuthenticatedOversiktRoute
   '/profil': typeof AuthenticatedProfilRoute
@@ -142,6 +150,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/anteckningar': typeof AuthenticatedAnteckningarRoute
   '/_authenticated/arsbokslut': typeof AuthenticatedArsbokslutRoute
+  '/_authenticated/budget': typeof AuthenticatedBudgetRoute
   '/_authenticated/mal': typeof AuthenticatedMalRoute
   '/_authenticated/oversikt': typeof AuthenticatedOversiktRoute
   '/_authenticated/profil': typeof AuthenticatedProfilRoute
@@ -160,6 +169,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/anteckningar'
     | '/arsbokslut'
+    | '/budget'
     | '/mal'
     | '/oversikt'
     | '/profil'
@@ -176,6 +186,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/anteckningar'
     | '/arsbokslut'
+    | '/budget'
     | '/mal'
     | '/oversikt'
     | '/profil'
@@ -193,6 +204,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/_authenticated/anteckningar'
     | '/_authenticated/arsbokslut'
+    | '/_authenticated/budget'
     | '/_authenticated/mal'
     | '/_authenticated/oversikt'
     | '/_authenticated/profil'
@@ -254,6 +266,13 @@ declare module '@tanstack/react-router' {
       path: '/arsbokslut'
       fullPath: '/arsbokslut'
       preLoaderRoute: typeof AuthenticatedArsbokslutRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/budget': {
+      id: '/_authenticated/budget'
+      path: '/budget'
+      fullPath: '/budget'
+      preLoaderRoute: typeof AuthenticatedBudgetRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/mal': {
@@ -325,6 +344,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAnteckningarRoute: typeof AuthenticatedAnteckningarRoute
   AuthenticatedArsbokslutRoute: typeof AuthenticatedArsbokslutRoute
+  AuthenticatedBudgetRoute: typeof AuthenticatedBudgetRoute
   AuthenticatedMalRoute: typeof AuthenticatedMalRoute
   AuthenticatedOversiktRoute: typeof AuthenticatedOversiktRoute
   AuthenticatedProfilRoute: typeof AuthenticatedProfilRoute
@@ -338,6 +358,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAnteckningarRoute: AuthenticatedAnteckningarRoute,
   AuthenticatedArsbokslutRoute: AuthenticatedArsbokslutRoute,
+  AuthenticatedBudgetRoute: AuthenticatedBudgetRoute,
   AuthenticatedMalRoute: AuthenticatedMalRoute,
   AuthenticatedOversiktRoute: AuthenticatedOversiktRoute,
   AuthenticatedProfilRoute: AuthenticatedProfilRoute,

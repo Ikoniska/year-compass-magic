@@ -1,7 +1,7 @@
 import { Link, useNavigate, useRouteContext } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState, type ReactNode } from "react";
-import { NotebookText, FolderKanban, LayoutGrid, Target, GanttChart, NotebookPen, StickyNote, Printer, Award, Moon, Sun, LogOut, Share2 } from "lucide-react";
+import { Wallet, NotebookText, FolderKanban, LayoutGrid, Target, GanttChart, NotebookPen, StickyNote, Printer, Award, Moon, Sun, LogOut, Share2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { usePlanner, initials } from "@/lib/planner";
 import { ProfileAvatar } from "@/components/ProfileAvatar";
@@ -10,7 +10,7 @@ import { PlanSwitcher } from "@/components/PlanSwitcher";
 const logo = { url: "/ikoniska-logo.webp" };
 
 const SECTIONS = [
-  { title: "Privat", items: [{ to: "/anteckningar", label: "Anteckningar", icon: NotebookText }] },
+  { title: "Privat", items: [{ to: "/anteckningar", label: "Anteckningar", icon: NotebookText }, { to: "/budget", label: "Budget", icon: Wallet }] },
   { title: "Projekt & Arbete", items: [
     { to: "/mal", label: "Mål & Projekt", icon: FolderKanban },
     { to: "/whiteboard", label: "Whiteboard", icon: StickyNote },
@@ -23,7 +23,7 @@ const SECTIONS = [
     { to: "/rapport", label: "Exportera", icon: Printer },
   ] },
 ] as const;
-type NavItem = { to: "/anteckningar" | "/mal" | "/whiteboard" | "/oversikt" | "/tidslinje" | "/reflektion" | "/arsbokslut" | "/rapport"; label: string; icon: typeof LayoutGrid };
+type NavItem = { to: "/anteckningar" | "/budget" | "/mal" | "/whiteboard" | "/oversikt" | "/tidslinje" | "/reflektion" | "/arsbokslut" | "/rapport"; label: string; icon: typeof LayoutGrid };
 const NAV: NavItem[] = SECTIONS.flatMap((s) => [...s.items] as NavItem[]);
 const MOBILE: string[] = ["/oversikt", "/anteckningar", "/mal", "/whiteboard", "/tidslinje"];
 
