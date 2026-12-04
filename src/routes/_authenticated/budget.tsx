@@ -89,11 +89,14 @@ function Budget() {
                   </li>
                 ))}
               </ul>
-              {list.length === 0 && (
-                <div className="mb-2 flex flex-wrap gap-2">
-                  {s.suggest.map((l) => <button key={l} onClick={() => add(s.key, l)} className="rounded-full border px-3 py-1 text-xs hover:bg-muted">+ {l}</button>)}
-                </div>
-              )}
+              {(() => {
+                const left = s.suggest.filter((l) => !list.some((i) => i.label.trim().toLowerCase() === l.toLowerCase()));
+                return left.length > 0 && (
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {left.map((l) => <button key={l} onClick={() => add(s.key, l)} className="rounded-full border px-3 py-1 text-xs hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary">+ {l}</button>)}
+                  </div>
+                );
+              })()}
               <button className={btnGhost + " mt-3"} onClick={() => add(s.key)}><Plus size={15} /> Lägg till post</button>
             </section>
           );
