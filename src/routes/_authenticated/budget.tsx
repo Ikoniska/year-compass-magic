@@ -88,7 +88,7 @@ function Budget() {
 
   return (
     <>
-      <PageHeader title="Budget" sub={view === 0 ? "Privat – din grundbudget för en vanlig månad. Bara du kan se den." : `Privat – uppföljning ${MONTHS[view - 1].toLowerCase()} ${year}. Fyll i faktiskt utfall där det avviker.`} />
+      <PageHeader title="Budget" sub={view === 0 ? "Privat – din grundbudget för en vanlig månad. Bara du kan se den." : `Privat – uppföljning ${(MONTHS[view - 1] ?? "").toLowerCase()} ${year}. Fyll i faktiskt utfall där det avviker.`} />
       <div className="mb-5 flex gap-1 overflow-x-auto pb-1" role="toolbar" aria-label="Välj vy">
         {tab(0, "Grundbudget")}
         {MONTHS.map((m, i) => tab(i + 1, m))}
