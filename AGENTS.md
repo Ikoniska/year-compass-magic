@@ -14,4 +14,4 @@
 - Keep auth-event navigation in the root subscriber and defer router/query work until after the auth callback returns, because route guards re-read auth and can deadlock on the session lock; preserve the integration-managed protected gate.
 
 - Personal title lives in profiles.personal_title (own-row RLS only); it is never shown to teammates and never alters workspace_members.title/role, because personal titles must stay separate from project titles and permissions.
-- Private budget lives in public.budget_items (own-row RLS, never workspace-scoped); rows with month IS NULL are the base budget, month/year/actual rows are reserved for monthly follow-up, so budgets stay invisible to teammates and share links.
+- Private budget lives in public.budget_items (own-row RLS, never workspace-scoped); rows with month IS NULL are the base budget, month/year/actual rows are per-month actuals matched to base rows by section+label, so budgets stay invisible to teammates and share links.
