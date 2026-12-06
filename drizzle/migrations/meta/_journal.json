@@ -127,6 +127,13 @@
       "when": 1796368604519,
       "tag": "0017_private_budget",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796547314387,
+      "tag": "0018_private_savings_goals_and_budget_addition",
+      "breakpoints": true
     }
   ]
 }

@@ -54,6 +54,34 @@ export type Database = {
         }
         Relationships: []
       }
+      budget_savings_goals: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          saved: number
+          target: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          saved?: number
+          target: number
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          saved?: number
+          target?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       events: {
         Row: {
           category: string
@@ -663,6 +691,32 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      add_budget_actual: {
+        Args: {
+          _amount: number
+          _base_id: string
+          _month: number
+          _year: number
+        }
+        Returns: {
+          actual: number | null
+          amount: number
+          created_at: string
+          id: string
+          label: string
+          month: number | null
+          position: number
+          section: string
+          user_id: string
+          year: number | null
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "budget_items"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       add_shared_comment: {
         Args: { _body: string; _goal: string; _name: string; _token: string }
         Returns: undefined
